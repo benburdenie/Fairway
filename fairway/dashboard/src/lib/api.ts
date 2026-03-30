@@ -1,6 +1,6 @@
 import type { Round, RoundSummary, Club, Insight, TrendStats, User } from '../types';
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+const BASE_URL = 'http://localhost:8000';
 
 class ApiError extends Error {
   constructor(public status: number, message: string) {
