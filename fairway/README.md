@@ -1,5 +1,7 @@
 # Fairway ⛳
 
+![CI](https://github.com/benburdenie/Fairway/actions/workflows/ci.yml/badge.svg)
+
 AI-powered golf performance tracker. Log your rounds, track your stats, and get coaching insights from Claude.
 
 **Stack:** FastAPI · PostgreSQL · React · TypeScript · Anthropic Claude · Docker
@@ -8,14 +10,14 @@ AI-powered golf performance tracker. Log your rounds, track your stats, and get 
 
 ## Features
 
-- **Round logging** — log full rounds with per-hole detail (strokes, putts, GIR, FIR, club selection, shot outcome)
-- **Stats dashboard** — scoring average, handicap index estimate (WHS formula), GIR %, FIR %, putt average across all rounds
-- **Trend charts** — score history line chart, game profile radar chart
-- **AI coaching** — two Claude-powered modes:
-  - *Single-round analysis* — targeted feedback on a specific round based on hole-by-hole data
-  - *Trend analysis* — pattern recognition across your last N rounds, identifying chronic vs acute issues
-- **Handicap estimation** — World Handicap System differential formula, using the best 40% of differentials × 0.96
-- **JWT auth** — register, login, per-user data isolation
+- **Round logging:** log full rounds with per-hole detail (strokes, putts, GIR, FIR, club selection, shot outcome)
+- **Stats dashboard:** scoring average, handicap index estimate (WHS formula), GIR %, FIR %, putt average across all rounds
+- **Trend charts:** score history line chart, game profile radar chart
+- **AI coaching:** two Claude-powered modes:
+  - *Single-round analysis:* targeted feedback on a specific round based on hole-by-hole data
+  - *Trend analysis:* pattern recognition across your last N rounds, identifying chronic vs acute issues
+- **Handicap estimation:** World Handicap System differential formula, using the best 40% of differentials × 0.96
+- **JWT auth:** register, login, per-user data isolation
 
 ---
 
@@ -29,8 +31,8 @@ AI-powered golf performance tracker. Log your rounds, track your stats, and get 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/fairway.git
-cd fairway
+git clone https://github.com/benburdenie/Fairway.git
+cd Fairway/fairway
 ```
 
 ### 2. Add your API key
@@ -88,7 +90,7 @@ fairway/
 │   │   │   └── clubs.py        # Club bag management
 │   │   └── services/
 │   │       └── insight_service.py  # Claude API integration + prompt logic
-│   ├── tests/test_api.py       # pytest test suite (10 tests, SQLite in-memory)
+│   ├── tests/test_api.py       # pytest test suite (8 tests, SQLite in-memory)
 │   ├── Dockerfile
 │   └── requirements.txt
 │
@@ -154,21 +156,20 @@ Full interactive docs at `http://localhost:8000/docs` once running.
 
 ```bash
 cd api
-pip install -r requirements.txt
-pip install aiosqlite
+pip install -r requirements.txt   # Python 3.11 or 3.12
 pytest tests/ -v
 ```
 
-Uses SQLite in-memory — no Postgres needed.
+Uses SQLite in memory, so no Postgres is needed. CI runs the API tests and a dashboard type-check and build on every push.
 
 ---
 
 ## Tech decisions
 
-**Async SQLAlchemy + asyncpg** — FastAPI is async-native, so blocking the event loop on DB calls would defeat the point. Using `async_sessionmaker` and asyncpg means DB and Claude API calls can run concurrently without blocking.
+**Async SQLAlchemy + asyncpg:** FastAPI is async-native, so blocking the event loop on DB calls would defeat the point. Using `async_sessionmaker` and asyncpg means DB and Claude API calls can run concurrently without blocking.
 
-**Persisted AI responses** — Claude API calls have latency and cost tokens. `RoundInsight` records cache the output so the dashboard can render past coaching instantly without re-calling the API.
+**Persisted AI responses:** Claude API calls have latency and cost tokens. `RoundInsight` records cache the output so the dashboard can render past coaching instantly without re-calling the API.
 
-**Two AI prompt modes** — single-round prompts catch acute issues in a specific round; trend prompts catch chronic patterns across sessions. Different context windows, different system instructions, different value.
+**Two AI prompt modes:** single-round prompts catch acute issues in a specific round; trend prompts catch chronic patterns across sessions. Different context windows, different system instructions, different value.
 
-**WHS handicap formula** — `differential = (113 / slope) × (score - course_rating)`. Index estimated as average of best 40% of differentials × 0.96, matching WHS spec for small sample sizes (< 20 rounds).
+**WHS handicap formula:** `differential = (113 / slope) × (score - course_rating)`. Index estimated as average of best 40% of differentials × 0.96, matching WHS spec for small sample sizes (< 20 rounds).

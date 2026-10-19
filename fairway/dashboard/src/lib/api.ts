@@ -1,6 +1,7 @@
 import type { Round, RoundSummary, Club, Insight, TrendStats, User } from '../types';
 
-const BASE_URL = 'http://localhost:8000';
+// The dashboard runs in the browser on the host, so it reaches the API at localhost.
+const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
 class ApiError extends Error {
   constructor(public status: number, message: string) {

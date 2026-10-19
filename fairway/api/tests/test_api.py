@@ -31,6 +31,8 @@ async def setup_db():
     yield
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
+    # Close pooled connections so aiosqlite's worker threads don't block exit
+    await engine.dispose()
 
 
 @pytest_asyncio.fixture

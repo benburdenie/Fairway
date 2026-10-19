@@ -58,7 +58,8 @@ class RoundCreate(BaseModel):
     course_rating: Optional[float] = Field(None, ge=60.0, le=80.0)
     slope_rating: Optional[int] = Field(None, ge=55, le=155)
     tee_color: Optional[str] = None
-    total_score: int = Field(..., ge=50, le=180)
+    # 9-hole rounds are allowed, so the floor is one stroke per hole, not 50
+    total_score: int = Field(..., ge=9, le=180)
     total_putts: Optional[int] = Field(None, ge=0, le=72)
     fairways_hit: Optional[int] = Field(None, ge=0, le=14)
     fairways_total: Optional[int] = Field(None, ge=0, le=14)
